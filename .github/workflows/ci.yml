@@ -1,23 +1,21 @@
 
-# GitHub Actions CI Pipeline for React, Express and Node.js
-name: React Express CI Pipeline
+# CI Pipeline for React and Express project
+name: CI Pipeline
 
-# Trigger workflow on push and pull requests to main
+# Trigger on push and pull requests to main
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
 
-  # Job 1: Lint - Check code quality
+  # Job 1: Lint
   Lint:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -31,12 +29,12 @@ jobs:
       - name: Run lint
         run: npm run lint
 
-  # Job 2: Test - Run application tests after linting
+  # Job 2: Test
   Test:
     runs-on: ubuntu-latest
     needs: Lint
     steps:
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -50,12 +48,12 @@ jobs:
       - name: Run tests
         run: npm test
 
-  # Job 3: Build - Build application after successful tests
+  # Job 3: Build
   Build:
     runs-on: ubuntu-latest
     needs: Test
     steps:
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -66,5 +64,5 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build application
+      - name: Build project
         run: npm run build
